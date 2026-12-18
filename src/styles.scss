@@ -1,0 +1,37 @@
+@use '@angular/material' as mat;
+@use './styles/auth-layout';
+
+html {
+  height: 100%;
+  color-scheme: light;
+  @include mat.theme(
+    (
+      color: (
+        primary: mat.$azure-palette,
+        tertiary: mat.$blue-palette,
+        theme-type: light,
+      ),
+      typography: Roboto,
+      density: 0,
+    )
+  );
+
+  @include mat.theme-overrides(
+    (
+      "surface": #f2f3f5,
+      "surface-container-lowest": #f7f8f9,
+      "surface-container-low": #e6e8ec,
+      "surface-container": #e0e2e7,
+      "surface-container-high": #dadce2,
+      "surface-container-highest": #d4d6dd,
+    )
+  );
+}
+
+body {
+  min-height: 100%;
+  margin: 0;
+  background-color: var(--mat-sys-surface-container-low);
+  color: var(--mat-sys-on-surface);
+  font: var(--mat-sys-body-medium);
+}
