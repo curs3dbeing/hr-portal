@@ -12,11 +12,13 @@ import {
   FormControl,
   FormGroup,
   FormGroupDirective,
+  NgForm,
   ReactiveFormsModule,
   Validators,
 } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MatButtonToggleModule } from '@angular/material/button-toggle';
+import { ErrorStateMatcher } from '@angular/material/core';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
@@ -28,7 +30,7 @@ import { RegisterUserRequestDto } from '../../../core/models/auth-dto';
 import { Auth } from '../../../core/services/auth';
 import { integerValidator } from '../../../shared/validators/integer';
 import {
-  PasswordMismatchErrorStateMatcher,
+  PASSWORD_MISMATCH_ERROR,
   passwordsMatchValidator,
 } from '../../../shared/validators/passwords-match';
 import { uniqueUsernameValidator } from '../validators/unique-username';
@@ -39,6 +41,47 @@ interface RegisterFormControls {
   readonly repeatPassword: FormControl<string>;
   readonly role: FormControl<UserRole>;
   readonly employeeId: FormControl<number | null>;
+}
+
+type ErrorField = 'username' | 'employeeId' | 'password' | 'repeatPassword';
+
+const ERROR_FIELDS: readonly ErrorField[] = ['username', 'employeeId', 'password', 'repeatPassword'];
+
+class SingleErrorStateMatcher implements ErrorStateMatcher {
+  constructor(
+    private readonly form: FormGroup<RegisterFormControls>,
+    private readonly field: ErrorField,
+  ) {}
+
+  isErrorState(control: FormControl | null, form: FormGroupDirective | NgForm | null): boolean {
+    return this.isError(this.field, control, form) && this.firstErrorField(form) === this.field;
+  }
+
+  private isError(
+    field: ErrorField,
+    control: FormControl | null,
+    form: FormGroupDirective | NgForm | null,
+  ): boolean {
+    if (!control) {
+      return false;
+    }
+
+    const interacted = control.touched || !!form?.submitted || (field === 'repeatPassword' && control.dirty);
+    if (!interacted) {
+      return false;
+    }
+
+    return control.invalid || (field === 'repeatPassword' && this.form.hasError(PASSWORD_MISMATCH_ERROR));
+  }
+
+  private firstErrorField(form: FormGroupDirective | NgForm | null): ErrorField | null {
+    for (const field of ERROR_FIELDS) {
+      if (this.isError(field, this.form.controls[field], form)) {
+        return field;
+      }
+    }
+    return null;
+  }
 }
 
 const SUCCESS_MESSAGE = 'Регистрация прошла успешно';
@@ -72,12 +115,11 @@ export class RegisterPage {
   private readonly snackBar = inject(MatSnackBar);
   private readonly formDirective = viewChild.required<FormGroupDirective>('formDirective');
 
-  protected readonly passwordMismatchMatcher = new PasswordMismatchErrorStateMatcher();
-
   protected readonly form = new FormGroup<RegisterFormControls>(
     {
       username: new FormControl<string>('', {
         nonNullable: true,
+        updateOn: 'blur',
         validators: [Validators.required],
         asyncValidators: [uniqueUsernameValidator(this.auth)],
       }),
@@ -99,6 +141,11 @@ export class RegisterPage {
     },
     { validators: [passwordsMatchValidator] },
   );
+
+  protected readonly usernameMatcher = new SingleErrorStateMatcher(this.form, 'username');
+  protected readonly employeeIdMatcher = new SingleErrorStateMatcher(this.form, 'employeeId');
+  protected readonly passwordMatcher = new SingleErrorStateMatcher(this.form, 'password');
+  protected readonly repeatPasswordMatcher = new SingleErrorStateMatcher(this.form, 'repeatPassword');
 
   protected readonly isSubmitting = signal(false);
   protected readonly submitError = signal<string | null>(null);

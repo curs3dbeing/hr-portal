@@ -27,7 +27,7 @@
 
       <mat-form-field appearance="outline" class="auth-form__field">
         <mat-label>Имя пользователя</mat-label>
-        <input matInput formControlName="username" autocomplete="username" />
+        <input matInput formControlName="username" autocomplete="username" [errorStateMatcher]="usernameMatcher" />
         @if (isUsernamePending()) {
           <mat-spinner matSuffix class="username-check-spinner" [diameter]="20" />
         }
@@ -42,7 +42,14 @@
 
       <mat-form-field appearance="outline" class="auth-form__field">
         <mat-label>Табельный номер (employeeId)</mat-label>
-        <input matInput type="number" formControlName="employeeId" min="1" step="1" />
+        <input
+          matInput
+          type="number"
+          formControlName="employeeId"
+          min="1"
+          step="1"
+          [errorStateMatcher]="employeeIdMatcher"
+        />
         <mat-hint>Если сотрудника нет, своей записи не будет</mat-hint>
         @if (form.controls.employeeId.hasError('required')) {
           <mat-error>Введите табельный номер</mat-error>
@@ -61,6 +68,7 @@
           type="password"
           formControlName="password"
           autocomplete="new-password"
+          [errorStateMatcher]="passwordMatcher"
         />
         @if (form.controls.password.hasError('required')) {
           <mat-error>Введите пароль</mat-error>
@@ -74,7 +82,7 @@
           type="password"
           formControlName="repeatPassword"
           autocomplete="new-password"
-          [errorStateMatcher]="passwordMismatchMatcher"
+          [errorStateMatcher]="repeatPasswordMatcher"
         />
         @if (form.controls.repeatPassword.hasError('required')) {
           <mat-error>Повторите пароль</mat-error>

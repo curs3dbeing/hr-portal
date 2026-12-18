@@ -1,8 +1,6 @@
 import { AbstractControl, AsyncValidatorFn, ValidationErrors } from '@angular/forms';
-import { Observable, catchError, map, of, switchMap, timer } from 'rxjs';
+import {Observable, catchError, map, of} from 'rxjs';
 import { Auth } from '../../../core/services/auth';
-
-const CHECK_DELAY_MS = 300;
 
 export function uniqueUsernameValidator(
   auth: Pick<Auth, 'isUsernameTaken'>,
@@ -14,8 +12,7 @@ export function uniqueUsernameValidator(
       return of(null);
     }
 
-    return timer(CHECK_DELAY_MS).pipe(
-      switchMap(() => auth.isUsernameTaken(username)),
+    return auth.isUsernameTaken(username).pipe(
       map((taken) => (taken ? { usernameTaken: true } : null)),
       catchError(() => of({ usernameCheckFailed: true })),
     );
