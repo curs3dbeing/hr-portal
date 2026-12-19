@@ -5,7 +5,6 @@ import {
   computed,
   inject,
   signal,
-  viewChild,
 } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import {
@@ -24,6 +23,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
+import { Router, RouterLink } from '@angular/router';
 import { finalize } from 'rxjs';
 import { UserRole } from '../../../core/models/auth';
 import { RegisterUserRequestDto } from '../../../core/models/auth-dto';
@@ -98,6 +98,7 @@ function resolveSubmitError(error: unknown): string {
   selector: 'app-register-page',
   imports: [
     ReactiveFormsModule,
+    RouterLink,
     MatFormFieldModule,
     MatInputModule,
     MatButtonToggleModule,
@@ -113,7 +114,7 @@ function resolveSubmitError(error: unknown): string {
 export class RegisterPage {
   private readonly auth = inject(Auth);
   private readonly snackBar = inject(MatSnackBar);
-  private readonly formDirective = viewChild.required<FormGroupDirective>('formDirective');
+  private readonly router = inject(Router);
 
   protected readonly form = new FormGroup<RegisterFormControls>(
     {
@@ -197,6 +198,6 @@ export class RegisterPage {
 
   private onRegistered(): void {
     this.snackBar.open(SUCCESS_MESSAGE, undefined, { duration: SUCCESS_MESSAGE_DURATION_MS });
-    this.formDirective().resetForm();
+    void this.router.navigate(['/login']);
   }
 }

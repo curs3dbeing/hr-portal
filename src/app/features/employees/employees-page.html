@@ -1,0 +1,18 @@
+<section class="auth-layout">
+  <div class="auth-card">
+    <header class="auth-card__header">
+      <h1 class="auth-card__title">Сотрудники</h1>
+      <p class="auth-card__subtitle">Заглушка</p>
+    </header>
+
+    @if (user(); as user) {
+      <p class="employees-page__user">
+        Вы вошли как {{ user.username }} —
+        {{ user.role === 'hr' ? 'HR-менеджер' : 'сотрудник' }}
+      </p>
+      <button mat-flat-button class="employees-page__logout" type="button" (click)="logout()">
+        Выйти
+      </button>
+    }
+  </div>
+</section>

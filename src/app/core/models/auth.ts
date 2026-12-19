@@ -6,3 +6,8 @@ export interface AuthUser {
   readonly role: UserRole;
   readonly employeeId: number;
 }
+
+export interface AuthSession {
+  readonly token: string;
+  readonly user: AuthUser;
+}
