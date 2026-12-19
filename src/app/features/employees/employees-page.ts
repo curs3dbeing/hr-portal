@@ -1,11 +1,11 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { Session } from '../../core/services/session';
 
 @Component({
   selector: 'app-employees-page',
-  imports: [MatButtonModule],
+  imports: [MatButtonModule, RouterLink],
   templateUrl: './employees-page.html',
   styleUrl: './employees-page.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

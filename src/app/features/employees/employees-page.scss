@@ -4,6 +4,18 @@
   color: var(--mat-sys-on-surface-variant);
 }
 
+.employees-page__admin-link {
+  display: block;
+  margin-bottom: 16px;
+  text-align: center;
+  color: var(--mat-sys-primary);
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
 .employees-page__logout {
   display: block;
   width: 100%;
