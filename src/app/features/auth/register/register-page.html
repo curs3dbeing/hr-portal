@@ -12,7 +12,7 @@
       </div>
     }
 
-    <form class="auth-form" [formGroup]="form" (ngSubmit)="onSubmit()" #formDirective="ngForm" novalidate>
+    <form class="auth-form" [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
       <div class="register-form__role">
         <span class="register-form__role-label" id="register-role-label">Роль</span>
         <mat-button-toggle-group
@@ -36,7 +36,7 @@
         } @else if (form.controls.username.hasError('usernameTaken')) {
           <mat-error>Это имя уже занято</mat-error>
         } @else if (form.controls.username.hasError('usernameCheckFailed')) {
-          <mat-error>Не удалось проверить имя. Убедитесь, что json-server запущен</mat-error>
+          <mat-error>Не удалось проверить имя. Убедитесь, что сервер работает</mat-error>
         }
       </mat-form-field>
 
@@ -104,5 +104,10 @@
         }
       </button>
     </form>
+
+    <div class="auth-card__footer">
+      <span>Уже есть учётная запись?</span>
+      <a routerLink="/login" class="auth-link">Войти</a>
+    </div>
   </div>
 </section>

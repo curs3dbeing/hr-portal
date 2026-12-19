@@ -20,7 +20,7 @@
       "id": 1,
       "employeeId": 101,
       "fullName": "Иванова Елена Сергеевна",
-      "phone": "+375 903 101-00-01",
+      "phone": "+375 21 101-00-01",
       "position": "HR-директор",
       "status": "active",
       "salary": 280000
@@ -29,7 +29,7 @@
       "id": 2,
       "employeeId": 102,
       "fullName": "Петров Алексей Владимирович",
-      "phone": "+375 903 102-00-02",
+      "phone": "+375 22 102-00-02",
       "position": "Frontend-разработчик",
       "status": "active",
       "salary": 210000
@@ -38,7 +38,7 @@
       "id": 3,
       "employeeId": 103,
       "fullName": "Смирнова Анна Дмитриевна",
-      "phone": "+375 916 203-00-03",
+      "phone": "+375 23 203-00-03",
       "position": "QA-инженер",
       "status": "vacation",
       "salary": 150000
@@ -47,7 +47,7 @@
       "id": 4,
       "employeeId": 104,
       "fullName": "Кузнецов Дмитрий Александрович",
-      "phone": "+375 926 204-00-04",
+      "phone": "+375 24 204-00-04",
       "position": "Backend-разработчик",
       "status": "active",
       "salary": 220000
@@ -56,7 +56,7 @@
       "id": 5,
       "employeeId": 105,
       "fullName": "Соколова Мария Игоревна",
-      "phone": "+375 985 205-00-05",
+      "phone": "+375 25 205-00-05",
       "position": "UX/UI-дизайнер",
       "status": "active",
       "salary": 180000
@@ -65,7 +65,7 @@
       "id": 6,
       "employeeId": 106,
       "fullName": "Попов Игорь Сергеевич",
-      "phone": "+375 925 206-00-06",
+      "phone": "+375 26 206-00-06",
       "position": "DevOps-инженер",
       "status": "active",
       "salary": 250000
@@ -74,7 +74,7 @@
       "id": 7,
       "employeeId": 107,
       "fullName": "Лебедева Ольга Андреевна",
-      "phone": "+375 905 207-00-07",
+      "phone": "+375 27 207-00-07",
       "position": "Системный аналитик",
       "status": "active",
       "salary": 175000
@@ -83,7 +83,7 @@
       "id": 8,
       "employeeId": 108,
       "fullName": "Новиков Сергей Петрович",
-      "phone": "+375 916 208-00-08",
+      "phone": "+375 28 208-00-08",
       "position": "Fullstack-разработчик",
       "status": "fired",
       "salary": 215000
@@ -92,7 +92,7 @@
       "id": 9,
       "employeeId": 109,
       "fullName": "Морозова Екатерина Николаевна",
-      "phone": "+375 903 209-00-09",
+      "phone": "+375 29 209-00-09",
       "position": "Product-менеджер",
       "status": "active",
       "salary": 230000
@@ -101,7 +101,7 @@
       "id": 10,
       "employeeId": 110,
       "fullName": "Волков Андрей Викторович",
-      "phone": "+375 985 210-00-10",
+      "phone": "+375 30 210-00-10",
       "position": "Тимлид",
       "status": "active",
       "salary": 310000
@@ -110,7 +110,7 @@
       "id": 11,
       "employeeId": 111,
       "fullName": "Захарова Юлия Александровна",
-      "phone": "+375 926 211-00-11",
+      "phone": "+375 31 211-00-11",
       "position": "QA-инженер",
       "status": "active",
       "salary": 145000
@@ -119,7 +119,7 @@
       "id": 12,
       "employeeId": 112,
       "fullName": "Павлов Максим Олегович",
-      "phone": "+375 915 212-00-12",
+      "phone": "+375 32 212-00-12",
       "position": "Backend-разработчик",
       "status": "vacation",
       "salary": 205000
@@ -128,7 +128,7 @@
       "id": 13,
       "employeeId": 113,
       "fullName": "Семёнова Дарья Антоновна",
-      "phone": "+375 903 213-00-13",
+      "phone": "+375 33 213-00-13",
       "position": "Технический писатель",
       "status": "active",
       "salary": 120000
@@ -137,7 +137,7 @@
       "id": 14,
       "employeeId": 114,
       "fullName": "Голубев Никита Станиславович",
-      "phone": "+375 909 214-00-14",
+      "phone": "+375 34 214-00-14",
       "position": "Мобильный разработчик",
       "status": "active",
       "salary": 195000
@@ -146,7 +146,7 @@
       "id": 15,
       "employeeId": 115,
       "fullName": "Виноградова Татьяна Львовна",
-      "phone": "+375 916 215-00-15",
+      "phone": "+375 35 215-00-15",
       "position": "HR-менеджер",
       "status": "active",
       "salary": 130000
@@ -155,7 +155,7 @@
       "id": 16,
       "employeeId": 116,
       "fullName": "Орлов Артём Романович",
-      "phone": "+375 925 216-00-16",
+      "phone": "+375 36 216-00-16",
       "position": "Data-инженер",
       "status": "active",
       "salary": 240000
@@ -164,7 +164,7 @@
       "id": 17,
       "employeeId": 117,
       "fullName": "Киселёва Ирина Викторовна",
-      "phone": "+375 905 217-00-17",
+      "phone": "+375 37 217-00-17",
       "position": "Frontend-разработчик",
       "status": "fired",
       "salary": 185000
@@ -173,7 +173,7 @@
       "id": 18,
       "employeeId": 118,
       "fullName": "Макаров Егор Денисович",
-      "phone": "+375 985 218-00-18",
+      "phone": "+375 38 218-00-18",
       "position": "Backend-разработчик",
       "status": "active",
       "salary": 200000
@@ -182,7 +182,7 @@
       "id": 19,
       "employeeId": 119,
       "fullName": "Андреева Светлана Павловна",
-      "phone": "+375 909 219-00-19",
+      "phone": "+375 39 219-00-19",
       "position": "Офис-менеджер",
       "status": "active",
       "salary": 85000
@@ -191,7 +191,7 @@
       "id": 20,
       "employeeId": 120,
       "fullName": "Козлов Роман Кириллович",
-      "phone": "+375 926 220-00-20",
+      "phone": "+375 40 220-00-20",
       "position": "Fullstack-разработчик",
       "status": "active",
       "salary": 225000
@@ -200,7 +200,7 @@
       "id": 21,
       "employeeId": 121,
       "fullName": "Степанова Полина Артёмовна",
-      "phone": "+375 903 221-00-21",
+      "phone": "+375 41 221-00-21",
       "position": "QA-инженер",
       "status": "vacation",
       "salary": 140000
@@ -209,7 +209,7 @@
       "id": 22,
       "employeeId": 122,
       "fullName": "Николаев Кирилл Егорович",
-      "phone": "+375 915 222-00-22",
+      "phone": "+375 42 222-00-22",
       "position": "DevOps-инженер",
       "status": "fired",
       "salary": 245000

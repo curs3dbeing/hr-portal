@@ -4,7 +4,7 @@ import { Observable, map } from 'rxjs';
 import { escapeRegExp } from '../../shared/utils/escape-reg-exp';
 import { API_BASE_URL } from '../config/api-base-url';
 import { AuthUser } from '../models/auth';
-import { RegisterUserRequestDto, UserRecordDto } from '../models/auth-dto';
+import { RegisterUserRequestDto, LoginRequestDto, LoginResponseDto, UserRecordDto } from '../models/auth-dto';
 
 @Injectable({ providedIn: 'root' })
 export class Auth {
@@ -15,6 +15,10 @@ export class Auth {
     return this.http
       .post<UserRecordDto>(`${this.apiBaseUrl}/users`, dto)
       .pipe(map(toAuthUser));
+  }
+
+  login(dto: LoginRequestDto): Observable<LoginResponseDto> {
+    return this.http.post<LoginResponseDto>(`${this.apiBaseUrl}/auth/login`, dto);
   }
 
   isUsernameTaken(username: string): Observable<boolean> {
