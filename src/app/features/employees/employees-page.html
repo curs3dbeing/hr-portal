@@ -10,6 +10,9 @@
         Вы вошли как {{ user.username }} —
         {{ user.role === 'hr' ? 'HR-менеджер' : 'сотрудник' }}
       </p>
+      @if (user.role === 'hr') {
+        <a routerLink="/admin" class="employees-page__admin-link">Панель администратора</a>
+      }
       <button mat-flat-button class="employees-page__logout" type="button" (click)="logout()">
         Выйти
       </button>

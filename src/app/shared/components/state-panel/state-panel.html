@@ -1,0 +1,22 @@
+<div class="state-panel" [class.state-panel--error]="kind() === 'error'" role="status">
+  @if (kind() === 'loading') {
+    <mat-spinner [diameter]="40" />
+  } @else {
+    <div class="state-panel__icon-wrap">
+      <mat-icon aria-hidden="true">{{ iconName() }}</mat-icon>
+    </div>
+  }
+
+  <h3 class="state-panel__title">{{ title() }}</h3>
+
+  @if (description()) {
+    <p class="state-panel__desc">{{ description() }}</p>
+  }
+
+  @if (actionLabel()) {
+    <button mat-stroked-button type="button" (click)="action.emit()">
+      <mat-icon aria-hidden="true">{{ kind() === 'error' ? 'refresh' : 'filter_alt_off' }}</mat-icon>
+      {{ actionLabel() }}
+    </button>
+  }
+</div>

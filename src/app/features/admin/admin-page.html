@@ -1,0 +1,79 @@
+<section class="page">
+  <header class="page__header">
+    <div>
+      <h1 class="page__title">Панель администратора</h1>
+      <p class="page__subtitle">Зарегистрированные пользователи портала. Только просмотр.</p>
+    </div>
+
+    <div class="page__header-actions">
+      <button
+        mat-stroked-button
+        type="button"
+        (click)="usersResource.reload()"
+        [disabled]="usersResource.isLoading()"
+      >
+        <mat-icon aria-hidden="true">refresh</mat-icon>
+        Обновить
+      </button>
+
+      <button mat-stroked-button type="button" (click)="logout()">
+        <mat-icon aria-hidden="true">logout</mat-icon>
+        Выйти
+      </button>
+    </div>
+  </header>
+
+  <div class="page__card">
+    @if (usersResource.isLoading()) {
+      <mat-progress-bar mode="indeterminate" />
+    }
+
+    @if (usersResource.error()) {
+      <app-state-panel
+        kind="error"
+        title="Не удалось загрузить пользователей"
+        description="Убедитесь, что json-server запущен, и повторите попытку."
+        actionLabel="Повторить"
+        (action)="usersResource.reload()"
+      />
+    } @else if (usersResource.isLoading() && users().length === 0) {
+      <app-state-panel kind="loading" title="Загрузка списка пользователей…" />
+    } @else if (users().length === 0) {
+      <app-state-panel
+        kind="empty"
+        title="Пользователи не найдены"
+        description="В базе пока нет зарегистрированных учётных записей."
+      />
+    } @else {
+      <div class="page__table-scroll">
+        <table mat-table [dataSource]="users()" class="admin-table">
+          <ng-container matColumnDef="employeeId">
+            <th mat-header-cell *matHeaderCellDef>Табельный номер</th>
+            <td mat-cell *matCellDef="let user">{{ user.employeeId }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="username">
+            <th mat-header-cell *matHeaderCellDef>Имя пользователя</th>
+            <td mat-cell *matCellDef="let user" class="admin-table__username">
+              {{ user.username }}
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="role">
+            <th mat-header-cell *matHeaderCellDef>Роль</th>
+            <td mat-cell *matCellDef="let user">
+              <app-role-badge [role]="user.role" />
+            </td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+          <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+        </table>
+      </div>
+
+      <footer class="admin-table__footer">
+        Всего пользователей: {{ users().length }}
+      </footer>
+    }
+  </div>
+</section>
