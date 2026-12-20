@@ -5,22 +5,7 @@
       <p class="page__subtitle">Зарегистрированные пользователи портала. Только просмотр.</p>
     </div>
 
-    <div class="page__header-actions">
-      <button
-        mat-stroked-button
-        type="button"
-        (click)="usersResource.reload()"
-        [disabled]="usersResource.isLoading()"
-      >
-        <mat-icon aria-hidden="true">refresh</mat-icon>
-        Обновить
-      </button>
-
-      <button mat-stroked-button type="button" (click)="logout()">
-        <mat-icon aria-hidden="true">logout</mat-icon>
-        Выйти
-      </button>
-    </div>
+    <app-page-header-menu [items]="headerMenuItems()" />
   </header>
 
   <div class="page__card">

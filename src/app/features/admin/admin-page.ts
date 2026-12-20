@@ -10,6 +10,8 @@ import { UserRole } from '../../core/models/auth';
 import { UserRecordDto } from '../../core/models/auth-dto';
 import { Session } from '../../core/services/session';
 import { RoleBadge } from '../../shared/components/role-badge/role-badge';
+import { PageHeaderMenu } from '../../shared/components/page-header-menu/page-header-menu';
+import type { PageHeaderMenuItem } from '../../shared/components/page-header-menu/page-header-menu';
 import { StatePanel } from '../../shared/components/state-panel/state-panel';
 
 export interface AdminUserViewModel {
@@ -52,7 +54,15 @@ function parseUsers(raw: unknown): AdminUserViewModel[] {
 
 @Component({
   selector: 'app-admin-page',
-  imports: [MatTableModule, MatButtonModule, MatIconModule, MatProgressBarModule, StatePanel, RoleBadge],
+  imports: [
+    MatTableModule,
+    MatButtonModule,
+    MatIconModule,
+    MatProgressBarModule,
+    StatePanel,
+    RoleBadge,
+    PageHeaderMenu,
+  ],
   templateUrl: './admin-page.html',
   styleUrl: './admin-page.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -70,6 +80,28 @@ export class AdminPage {
   );
 
   protected readonly users = computed(() => this.usersResource.value());
+
+  protected readonly headerMenuItems = computed<PageHeaderMenuItem[]>(() => [
+    {
+      type: 'link',
+      icon: 'group',
+      label: 'Сотрудники',
+      routerLink: '/employees',
+    },
+    {
+      type: 'stroked-button',
+      icon: 'refresh',
+      label: 'Обновить',
+      action: () => this.usersResource.reload(),
+      disabled: this.usersResource.isLoading(),
+    },
+    {
+      type: 'stroked-button',
+      icon: 'logout',
+      label: 'Выйти',
+      action: () => this.logout(),
+    },
+  ]);
 
   protected logout(): void {
     this.session.clear();

@@ -1,0 +1,21 @@
+.confirm-dialog__title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+}
+
+.confirm-dialog__warn-icon {
+  color: var(--mat-sys-error);
+}
+
+.confirm-dialog__message {
+  margin: 8px 0 4px;
+  color: var(--mat-sys-on-surface-variant);
+  line-height: 1.5;
+}
+
+.confirm-dialog__danger-btn {
+  --mat-sys-primary: var(--mat-sys-error);
+  --mat-sys-on-primary: var(--mat-sys-on-error);
+}
