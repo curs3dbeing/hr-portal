@@ -1,0 +1,22 @@
+<h2 mat-dialog-title class="confirm-dialog__title">
+  <mat-icon aria-hidden="true" class="confirm-dialog__warn-icon">warning_amber</mat-icon>
+  <span>{{ data.title }}</span>
+</h2>
+
+<mat-dialog-content>
+  <p class="confirm-dialog__message">{{ data.message }}</p>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button type="button" (click)="dialogRef.close(false)">
+    {{ data.cancelText ?? 'Отмена' }}
+  </button>
+  <button
+    mat-flat-button
+    class="confirm-dialog__danger-btn"
+    type="button"
+    (click)="dialogRef.close(true)"
+  >
+    {{ data.confirmText ?? 'Удалить' }}
+  </button>
+</mat-dialog-actions>
