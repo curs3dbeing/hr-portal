@@ -1,17 +1,15 @@
-# Compiled output
 /dist
 /tmp
 /out-tsc
 /bazel-out
 
-# Node
 /node_modules
 npm-debug.log*
 
-# Angular CLI cache
 /.angular/cache
 
-# IDEs and editors
+/db.local.json
+
 .idea/
 .vscode/*
 !.vscode/settings.json
@@ -27,12 +25,10 @@ npm-debug.log*
 .settings/
 *.sublime-workspace
 
-# Local env files
 .env
 .env.*
 !.env.example
 
-# Miscellaneous
 .sass-cache/
 /connect.lock
 /coverage
@@ -42,6 +38,5 @@ testem.log
 *.tsbuildinfo
 __screenshots__/
 
-# System files
 .DS_Store
 Thumbs.db
