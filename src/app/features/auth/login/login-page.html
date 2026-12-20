@@ -1,0 +1,58 @@
+<section class="auth-layout">
+  <div class="auth-card">
+    <header class="auth-card__header">
+      <h1 class="auth-card__title">Вход</h1>
+      <p class="auth-card__subtitle">Войдите, чтобы открыть список сотрудников</p>
+    </header>
+
+    @if (loginError(); as error) {
+      <div class="auth-alert auth-alert--error" role="alert">
+        <mat-icon aria-hidden="true">error_outline</mat-icon>
+        <span>{{ error }}</span>
+      </div>
+    }
+
+    <form class="auth-form" (submit)="onSubmit($event)" novalidate>
+      <mat-form-field appearance="outline" class="auth-form__field">
+        <mat-label>Имя пользователя</mat-label>
+        <input
+          matInput
+          type="text"
+          autocomplete="username"
+          [formField]="loginForm.username"
+          [errorStateMatcher]="usernameMatcher"
+        />
+        @for (error of loginForm.username().errors(); track error.kind) {
+          <mat-error>{{ error.message }}</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="auth-form__field">
+        <mat-label>Пароль</mat-label>
+        <input
+          matInput
+          type="password"
+          autocomplete="current-password"
+          [formField]="loginForm.password"
+          [errorStateMatcher]="passwordMatcher"
+        />
+        @for (error of loginForm.password().errors(); track error.kind) {
+          <mat-error>{{ error.message }}</mat-error>
+        }
+      </mat-form-field>
+
+      <button mat-flat-button class="auth-submit" type="submit" [disabled]="isSubmitDisabled()">
+        @if (loginForm().submitting()) {
+          <mat-spinner [diameter]="20" />
+        } @else {
+          Войти
+        }
+      </button>
+    </form>
+
+    <div class="auth-card__footer">
+      <span>Нет учётной записи?</span>
+      <a routerLink="/register" class="auth-link">Зарегистрироваться</a>
+    </div>
+  </div>
+</section>

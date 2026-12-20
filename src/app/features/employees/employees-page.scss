@@ -1,0 +1,123 @@
+@use '@angular/material' as mat;
+
+.page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+
+.page__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.page__title {
+  margin: 0 0 4px;
+  font: var(--mat-sys-headline-small);
+  color: var(--mat-sys-on-surface);
+}
+
+.page__subtitle {
+  margin: 0;
+  color: var(--mat-sys-on-surface-variant);
+}
+
+.page__filters {
+  display: grid;
+  grid-template-columns: 1fr 1fr 200px auto;
+  gap: 12px;
+  padding: 16px;
+  margin-bottom: 16px;
+  align-items: center;
+  border-radius: 16px;
+  background-color: var(--mat-sys-surface);
+  @include mat.elevation(1);
+
+  @media (max-width: 960px) {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  @media (max-width: 580px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.page__filter-field,
+.page__filter-status {
+  user-select: none;
+}
+
+.page__filter-reset {
+  height: 44px;
+}
+
+.page__card {
+  overflow: hidden;
+  border-radius: 16px;
+  background-color: var(--mat-sys-surface);
+  @include mat.elevation(2);
+}
+
+.page__table-scroll {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.employees-table {
+  width: 100%;
+  min-width: 900px;
+  background-color: transparent;
+}
+
+.employees-table__name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+}
+
+.employees-table__own-badge {
+  padding: 1px 7px;
+  border-radius: 999px;
+  background-color: var(--mat-sys-primary);
+  color: var(--mat-sys-on-primary);
+  font: var(--mat-sys-label-small);
+}
+
+.employees-table__phone {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.employees-table__salary {
+  font-weight: 600;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.employees-table__salary--masked {
+  color: var(--mat-sys-on-surface-variant);
+  letter-spacing: 0.14em;
+}
+
+.employees-table__actions-header {
+  text-align: right;
+}
+
+.employees-table__actions-cell {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.employees-table__edit-phone {
+  font: var(--mat-sys-label-small);
+  height: 34px;
+}
+
+.employees-table__delete-btn {
+  color: var(--mat-sys-error);
+}

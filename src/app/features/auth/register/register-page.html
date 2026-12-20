@@ -1,0 +1,113 @@
+<section class="auth-layout">
+  <div class="auth-card">
+    <header class="auth-card__header">
+      <h1 class="auth-card__title">Регистрация</h1>
+      <p class="auth-card__subtitle">Создайте учётную запись сотрудника или HR-менеджера</p>
+    </header>
+
+    @if (submitError(); as error) {
+      <div class="auth-alert auth-alert--error" role="alert">
+        <mat-icon aria-hidden="true">error_outline</mat-icon>
+        <span>{{ error }}</span>
+      </div>
+    }
+
+    <form class="auth-form" [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+      <div class="register-form__role">
+        <span class="register-form__role-label" id="register-role-label">Роль</span>
+        <mat-button-toggle-group
+          class="role-toggle"
+          formControlName="role"
+          aria-labelledby="register-role-label"
+        >
+          <mat-button-toggle value="employee">Сотрудник</mat-button-toggle>
+          <mat-button-toggle value="hr">HR-менеджер</mat-button-toggle>
+        </mat-button-toggle-group>
+      </div>
+
+      <mat-form-field appearance="outline" class="auth-form__field">
+        <mat-label>Имя пользователя</mat-label>
+        <input matInput formControlName="username" autocomplete="username" [errorStateMatcher]="usernameMatcher" />
+        @if (isUsernamePending()) {
+          <mat-spinner matSuffix class="username-check-spinner" [diameter]="20" />
+        }
+        @if (form.controls.username.hasError('required')) {
+          <mat-error>Введите имя пользователя</mat-error>
+        } @else if (form.controls.username.hasError('usernameTaken')) {
+          <mat-error>Это имя уже занято</mat-error>
+        } @else if (form.controls.username.hasError('usernameCheckFailed')) {
+          <mat-error>Не удалось проверить имя. Убедитесь, что сервер работает</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="auth-form__field">
+        <mat-label>Табельный номер (employeeId)</mat-label>
+        <input
+          matInput
+          type="number"
+          formControlName="employeeId"
+          min="1"
+          step="1"
+          [errorStateMatcher]="employeeIdMatcher"
+        />
+        <mat-hint>Если сотрудника нет, своей записи не будет</mat-hint>
+        @if (form.controls.employeeId.hasError('required')) {
+          <mat-error>Введите табельный номер</mat-error>
+        } @else if (
+          form.controls.employeeId.hasError('min') ||
+          form.controls.employeeId.hasError('integer')
+        ) {
+          <mat-error>Введите целое число больше 0</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="auth-form__field">
+        <mat-label>Пароль</mat-label>
+        <input
+          matInput
+          type="password"
+          formControlName="password"
+          autocomplete="new-password"
+          [errorStateMatcher]="passwordMatcher"
+        />
+        @if (form.controls.password.hasError('required')) {
+          <mat-error>Введите пароль</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="auth-form__field">
+        <mat-label>Повторите пароль</mat-label>
+        <input
+          matInput
+          type="password"
+          formControlName="repeatPassword"
+          autocomplete="new-password"
+          [errorStateMatcher]="repeatPasswordMatcher"
+        />
+        @if (form.controls.repeatPassword.hasError('required')) {
+          <mat-error>Повторите пароль</mat-error>
+        } @else if (form.hasError('passwordMismatch')) {
+          <mat-error>Пароли не совпадают</mat-error>
+        }
+      </mat-form-field>
+
+      <button
+        mat-flat-button
+        class="auth-submit"
+        type="submit"
+        [disabled]="isSubmitDisabled()"
+      >
+        @if (isSubmitting()) {
+          <mat-spinner [diameter]="20" />
+        } @else {
+          Зарегистрироваться
+        }
+      </button>
+    </form>
+
+    <div class="auth-card__footer">
+      <span>Уже есть учётная запись?</span>
+      <a routerLink="/login" class="auth-link">Войти</a>
+    </div>
+  </div>
+</section>

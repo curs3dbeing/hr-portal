@@ -1,0 +1,106 @@
+<h2 mat-dialog-title class="employee-dialog__title">
+  <mat-icon aria-hidden="true" class="employee-dialog__title-icon">
+    {{ isPhoneOnlyMode() ? 'call' : data.mode === 'create' ? 'person_add' : 'edit_note' }}
+  </mat-icon>
+  <span>{{ dialogTitle() }}</span>
+</h2>
+
+<form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+  <mat-dialog-content class="employee-dialog__content">
+    @if (isPhoneOnlyMode()) {
+      <div class="employee-dialog__notice">
+        <mat-icon aria-hidden="true">info_outline</mat-icon>
+        <span>В роли сотрудника доступно редактирование только собственного телефона.</span>
+      </div>
+    }
+
+    @if (saveError(); as error) {
+      <div class="employee-dialog__error" role="alert">
+        <mat-icon aria-hidden="true">error_outline</mat-icon>
+        <span>{{ error }}</span>
+      </div>
+    }
+
+    <div class="employee-dialog__grid">
+      <mat-form-field appearance="outline" class="employee-dialog__field">
+        <mat-label>Табельный номер (employeeId)</mat-label>
+        <input matInput type="number" min="1" step="1" formControlName="employeeId" />
+        @if (form.controls.employeeId.hasError('required')) {
+          <mat-error>Укажите табельный номер</mat-error>
+        } @else if (
+          form.controls.employeeId.hasError('min') || form.controls.employeeId.hasError('integer')
+        ) {
+          <mat-error>Введите целое число больше 0</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="employee-dialog__field">
+        <mat-label>Статус</mat-label>
+        <mat-select formControlName="status">
+          @for (option of statusOptions; track option.value) {
+            <mat-option [value]="option.value">{{ option.label }}</mat-option>
+          }
+        </mat-select>
+        @if (form.controls.status.hasError('required')) {
+          <mat-error>Выберите статус</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="employee-dialog__field employee-dialog__field--full">
+        <mat-label>ФИО</mat-label>
+        <input matInput type="text" formControlName="fullName" placeholder="Иванов Иван Иванович" />
+        @if (form.controls.fullName.hasError('required')) {
+          <mat-error>Укажите ФИО сотрудника</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="employee-dialog__field employee-dialog__field--full">
+        <mat-label>Должность</mat-label>
+        <input matInput type="text" formControlName="position" placeholder="Frontend-разработчик" />
+        @if (form.controls.position.hasError('required')) {
+          <mat-error>Укажите должность</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="employee-dialog__field">
+        <mat-label>Телефон</mat-label>
+        <input
+          matInput
+          type="tel"
+          formControlName="phone"
+          placeholder="+375 29 200-95-45"
+        />
+        @if (form.controls.phone.hasError('required')) {
+          <mat-error>Укажите номер телефона</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="employee-dialog__field">
+        <mat-label>Зарплата</mat-label>
+        <input matInput type="number" min="0" step="1000" formControlName="salary" />
+        @if (form.controls.salary.hasError('required')) {
+          <mat-error>Укажите зарплату</mat-error>
+        } @else if (form.controls.salary.hasError('min')) {
+          <mat-error>Зарплата не может быть отрицательной</mat-error>
+        }
+      </mat-form-field>
+    </div>
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="end">
+    <button mat-button type="button" [disabled]="isSaving()" (click)="dialogRef.close()">
+      Отмена
+    </button>
+    <button
+      mat-flat-button
+      type="submit"
+      [disabled]="form.invalid || isSaving()"
+    >
+      @if (isSaving()) {
+        <mat-spinner [diameter]="18" />
+      } @else {
+        {{ data.mode === 'create' ? 'Создать' : 'Сохранить' }}
+      }
+    </button>
+  </mat-dialog-actions>
+</form>
