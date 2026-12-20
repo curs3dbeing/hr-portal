@@ -22,7 +22,9 @@ export class Employees {
   }
 
   buildQueryParams(query: EmployeesQueryDto): HttpParams {
-    let params = new HttpParams().set('_page', String(query.page)).set('_limit', String(query.limit));
+    let params = new HttpParams()
+      .set('_start', String(query.offset))
+      .set('_limit', String(query.limit));
 
     if (query.sortField && query.sortOrder) {
       params = params.set('_sort', query.sortField).set('_order', query.sortOrder);
@@ -40,6 +42,10 @@ export class Employees {
 
     if (query.status !== 'all') {
       params = params.set('status', query.status);
+    }
+
+    if (query.excludeEmployeeId !== undefined) {
+      params = params.set('employeeId_ne', String(query.excludeEmployeeId));
     }
 
     return params;

@@ -229,15 +229,58 @@ export class EmployeesPage {
     );
   });
 
-  private readonly query = computed<EmployeesQueryDto>(() => ({
-    page: this.pageIndex() + 1,
-    limit: this.pageSize(),
-    sortField: this.sortField(),
-    sortOrder: this.sortOrder(),
-    searchName: this.debouncedSearchName(),
-    searchPosition: this.debouncedSearchPosition(),
-    status: this.statusFilter(),
-  }));
+  protected readonly ownEmployeeResource = httpResource<Employee[]>(
+    () => {
+      const user = this.user();
+      if (!user || !this.pinOwnRecordFirst()) {
+        return undefined;
+      }
+
+      return {
+        url: this.employees.employeesUrl(),
+        params: new HttpParams().set('employeeId', String(user.employeeId)),
+      };
+    },
+    { defaultValue: [], parse: parseEmployees },
+  );
+
+  protected readonly pinnedActive = computed(
+    () => this.pinOwnRecordFirst() && this.ownEmployeeResource.value().length > 0,
+  );
+
+  private readonly query = computed<EmployeesQueryDto>(() => {
+    const user = this.user();
+    const pageIndex = this.pageIndex();
+    const pageSize = this.pageSize();
+    const excluded = this.pinnedActive() && user ? user.employeeId : undefined;
+
+    if (excluded !== undefined && pageIndex === 0) {
+      return {
+        offset: 0,
+        limit: pageSize - 1,
+        sortField: this.sortField(),
+        sortOrder: this.sortOrder(),
+        searchName: this.debouncedSearchName(),
+        searchPosition: this.debouncedSearchPosition(),
+        status: this.statusFilter(),
+        excludeEmployeeId: excluded,
+      };
+    }
+
+    return {
+      offset:
+        excluded !== undefined
+          ? pageSize - 1 + (pageIndex - 1) * pageSize
+          : pageIndex * pageSize,
+      limit: pageSize,
+      sortField: this.sortField(),
+      sortOrder: this.sortOrder(),
+      searchName: this.debouncedSearchName(),
+      searchPosition: this.debouncedSearchPosition(),
+      status: this.statusFilter(),
+      excludeEmployeeId: excluded,
+    };
+  });
 
   protected readonly employeesResource = httpResource<Employee[]>(
     () => ({
@@ -264,21 +307,6 @@ export class EmployeesPage {
     computation: (headers, previous) => Boolean(headers) || Boolean(previous?.value),
   });
 
-  protected readonly ownEmployeeResource = httpResource<Employee[]>(
-    () => {
-      const user = this.user();
-      if (!user || !this.pinOwnRecordFirst() || this.pageIndex() !== 0) {
-        return undefined;
-      }
-
-      return {
-        url: this.employees.employeesUrl(),
-        params: new HttpParams().set('employeeId', String(user.employeeId)),
-      };
-    },
-    { defaultValue: [], parse: parseEmployees },
-  );
-
   protected readonly rows = computed<EmployeeRowViewModel[]>(() => {
     const user = this.user();
     const isHr = this.isHr();
@@ -287,15 +315,18 @@ export class EmployeesPage {
       this.toRow(employee, user, isHr),
     );
 
-    const showPinned = this.pinOwnRecordFirst() && this.pageIndex() === 0;
+    const showPinned = this.pinnedActive() && this.pageIndex() === 0;
     const own = showPinned ? this.ownEmployeeResource.value()[0] : undefined;
     if (own) {
-      const rest = mapped.filter((row) => row.employeeId !== own.employeeId);
-      return [this.toRow(own, user, isHr), ...rest];
+      return [this.toRow(own, user, isHr), ...mapped];
     }
 
     return mapped;
   });
+
+  protected readonly paginatorLength = computed(
+    () => this.totalCount() + (this.pinnedActive() ? 1 : 0),
+  );
 
   private toRow(employee: Employee, user: AuthUser | null, isHr: boolean): EmployeeRowViewModel {
     const isOwnRecord = user !== null && employee.employeeId === user.employeeId;
@@ -352,6 +383,7 @@ export class EmployeesPage {
         duration: 3000,
       });
       this.employeesResource.reload();
+      this.ownEmployeeResource.reload();
     });
   }
 
@@ -361,6 +393,7 @@ export class EmployeesPage {
         duration: 3000,
       });
       this.employeesResource.reload();
+      this.ownEmployeeResource.reload();
     });
   }
 
@@ -368,6 +401,7 @@ export class EmployeesPage {
     this.openDialog({ mode: 'edit-phone', employee: this.extractEmployee(row) }, () => {
       this.snackBar.open('Ваш номер телефона обновлён', undefined, { duration: 3000 });
       this.employeesResource.reload();
+      this.ownEmployeeResource.reload();
     });
   }
 
@@ -400,6 +434,7 @@ export class EmployeesPage {
             } else {
               this.employeesResource.reload();
             }
+            this.ownEmployeeResource.reload();
           },
           error: () => {
             this.snackBar.open('Не удалось удалить сотрудника. Проверьте сервер.', undefined, {

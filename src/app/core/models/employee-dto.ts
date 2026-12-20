@@ -29,11 +29,12 @@ export type EmployeeSortField = 'employeeId' | 'fullName' | 'position' | 'status
 export type SortOrder = 'asc' | 'desc';
 
 export interface EmployeesQueryDto {
-  readonly page: number;
+  readonly offset: number;
   readonly limit: number;
   readonly sortField: EmployeeSortField | '';
   readonly sortOrder: SortOrder | '';
   readonly searchName: string;
   readonly searchPosition: string;
   readonly status: EmployeeStatus | 'all';
+  readonly excludeEmployeeId?: number;
 }
